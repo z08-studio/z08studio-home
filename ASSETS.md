@@ -6,7 +6,7 @@ The MIT license in [LICENSE](LICENSE) covers the website source code and documen
 | --- | --- |
 | `public/images/z08-black.svg`, `public/favicon.svg`, `public/apple-touch-icon.png` | z08 studio |
 | `public/images/ztab.svg` | Ztab |
-| `public/images/zdraft.svg` | Zdraft |
+| `public/images/zdraft.svg` | zDraft |
 | `src/assets/this-week-in-obsidian.png` | This Week in Obsidian |
 | `public/images/x.svg` | X |
 

@@ -1,6 +1,6 @@
 # z08 studio
 
-The English-first website for z08 studio: small, focused tools that do one thing well. It brings together Ztab, Zdraft, and This Week in Obsidian, with a short introduction to their maker, Bear Wang.
+The English-first website for z08 studio: small, focused tools that do one thing well. It brings together Ztab, zDraft, and This Week in Obsidian, with a short introduction to their maker, Bear Wang.
 
 Built with Astro, static HTML, and native CSS. Fonts and images are self-hosted. No database or client-side framework is required. Optional Google Analytics loads only after visitor consent.
 
@@ -88,7 +88,7 @@ Keep credentials, private account identifiers, infrastructure addresses, local p
 ## Assets
 
 - The z08 studio wordmark appears in black on the site and in white on blue (`#1747BF`) in the browser and touch icons.
-- Ztab and Zdraft: official product icons.
+- Ztab and zDraft: official product icons.
 - This Week in Obsidian: current artwork from the [official newsletter](https://thisweekinobsidian.substack.com/).
 - Inter: self-hosted through `@fontsource-variable/inter`, under the [SIL Open Font License](https://github.com/rsms/inter/blob/master/LICENSE.txt).
 

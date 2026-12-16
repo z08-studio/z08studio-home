@@ -5,7 +5,7 @@ export const studio = {
   name: 'z08 studio',
   title: 'z08 studio — One thing. Done well.',
   description:
-    'Small, focused tools by Bear Wang. One tool, one job, done well. Discover Ztab, Zdraft, and This Week in Obsidian.',
+    'Small, focused tools by Bear Wang. One tool, one job, done well. Discover Ztab, zDraft, and This Week in Obsidian.',
   github: 'https://github.com/z08-studio',
   x: 'https://x.com/z08studio',
   author: {
@@ -42,12 +42,12 @@ export const projects: Project[] = [
   },
   {
     id: 'zdraft',
-    name: 'Zdraft',
+    name: 'zDraft',
     category: 'Mac app',
     description:
       "Stop squeezing your thoughts into tiny text boxes. Here's a dedicated Mac workspace for your messages, emails, and prompts.",
     href: 'https://zdraft.app',
-    linkLabel: 'Meet Zdraft',
+    linkLabel: 'Meet zDraft',
     image: '/images/zdraft.svg',
     background: '#eaf0f8',
     imageWidth: 130,
