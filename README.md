@@ -87,7 +87,7 @@ Keep credentials, private account identifiers, infrastructure addresses, local p
 
 ## Assets
 
-- z08 studio: the existing studio wordmark and blue `#143EAB` palette.
+- The z08 studio wordmark appears in black on the site and in white on blue (`#1747BF`) in the browser and touch icons.
 - Ztab and Zdraft: official product icons.
 - This Week in Obsidian: current artwork from the [official newsletter](https://thisweekinobsidian.substack.com/).
 - Inter: self-hosted through `@fontsource-variable/inter`, under the [SIL Open Font License](https://github.com/rsms/inter/blob/master/LICENSE.txt).
