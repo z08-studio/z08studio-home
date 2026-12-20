@@ -5,32 +5,35 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { studio } from '../data/studio';
 ---
-<Layout title="About Bear Wang — z08 studio" description="I'm Bear Wang, the maker behind z08 studio. I build small, focused tools for the things I need to do, and share them in the hope that you'll find them useful too.">
+<Layout title={`About ${studio.author.name} — ${studio.name}`} description={`Meet ${studio.author.name}, the maker of zTodo, zOrbit, zDraft and Ztab and the editor of five weekly newsletters.`}>
   <div class="site-shell" id="top">
     <SiteHeader page="about" />
     <main id="main" class="author-page">
       <header class="author-heading">
-        <h1>Hi, I’m Bear.</h1>
-        <p class="author-lead">I make the tools<br /><span>I wish I could find.</span></p>
+        <h1>Hi, I’m <span>{studio.author.name}</span>.</h1>
+        <p class="author-lead">I make the tools I use.<br /><span>I share what I read.</span></p>
       </header>
 
       <div class="author-story">
-        <p>I’m {studio.author.name}, the person behind z08 studio. I started this studio because I kept running into small tasks that were surprisingly hard to do well with the tools available.</p>
-        <p>A simple job would lead me to an app crowded with features, settings, and things I didn’t need. I wanted a tool that understood the job and stayed focused on it. When I couldn’t find one, I built it.</p>
+        <p>I run z08 studio. Before I build a tool, I usually spend a while looking for it.</p>
 
-        <h2>One tool. One job.</h2>
-        <p>I care about focus, all the way down to the details. Each tool should do one clear job really well, and make it feel easy. Every feature has to earn its place by helping with that job.</p>
-        <p>Every project here starts with a situation I’ve experienced firsthand. I use the tools in my own day, notice what gets in the way, and keep refining them. That everyday experience shapes what I build and how it works.</p>
+        <h2>Four tools I use</h2>
+        <p>I used to spend most of my day in a code editor. I can work without one now, but I still need a place to draft a message, set it aside and come back to it. I couldn’t find an app just for that, so I made <a href="https://zdraft.app/">zDraft</a>.</p>
+        <p>When I heard Microsoft To Do was being retired, I tried every alternative I could find. None fit the way I plan my day. I ended up building <a href="/#ztodo">zTodo</a>, where I can see my tasks alongside my meetings.</p>
+        <p>I wanted all my Chrome tabs in one place without having to keep them in one window. With <a href="/#ztab">Ztab</a>, I can manage them from a single side panel. If I pin a tab in one window, the same site stays pinned in the others.</p>
+        <p>On my Mac, I use <a href="/#zorbit">zOrbit</a> to switch between apps. I tap Option–Tab to go back to the last app or hold it to bring up the dial.</p>
+        <p>The code for all four is on <a href={studio.github}>GitHub</a> under the MIT License. If you find a rough edge, I’d love to hear about it in the project’s issue tracker.</p>
 
-        <h2>And yes, most names start with Z.</h2>
-        <p>Ztab. zDraft. There’s a pattern. Naming products is surprisingly hard, so Z became my small shortcut. It leaves a little more time for the part I enjoy: making the tools useful.</p>
+        <h2>What I read</h2>
+        <p>I edit <a href="/#newsletters">five weekly newsletters</a>. Monday starts with AI. On Tuesday I look for Obsidian plugins and workflows, and Wednesday is for agent skills. Thursday covers crypto. I end the week with projects and conversations from Hacker News.</p>
 
-        <p class="author-closing">I’m sharing these projects because something that helps me might help you, too. I hope you enjoy using them.</p>
-        <p class="author-signature">Bear</p>
+        <h2>Why all the Zs?</h2>
+        <p>Naming things is hard. Starting with Z gives me one less decision to make.</p>
+        <p class="author-signature">{studio.author.name}</p>
         <a class="text-link" href={studio.author.github} target="_blank" rel="noopener noreferrer">Find me on GitHub <Arrow /><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
 
-      <a class="author-projects-link" href="/#projects"><span>See what I’m making</span><Arrow direction="right" /></a>
+      <a class="author-projects-link" href="/#projects"><span>Software and newsletters</span><Arrow direction="right" /></a>
     </main>
     <SiteFooter />
   </div>

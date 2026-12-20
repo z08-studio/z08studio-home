@@ -1,6 +1,6 @@
 # z08 studio
 
-The English-first website for z08 studio: small, focused tools that do one thing well. It brings together Ztab, zDraft, and This Week in Obsidian, with a short introduction to their maker, Bear Wang.
+The [z08 studio homepage](https://z08studio.com/) showcases Bear Wang’s open-source software for Mac and Chrome. It also links to five weekly newsletters covering AI, Obsidian, Skills, Crypto and Hacker News.
 
 Built with Astro, static HTML, and native CSS. Fonts and images are self-hosted. No database or client-side framework is required. Optional Google Analytics loads only after visitor consent.
 
@@ -27,37 +27,34 @@ Use English for documentation, code comments, UI copy, and contribution discussi
 
 | File | Purpose |
 | --- | --- |
-| `src/data/studio.ts` | Studio details, project descriptions, links, icons, and order |
+| `src/data/studio.ts` | Studio details, tools, repositories, and the newsletter schedule |
 | `src/pages/index.astro` | Homepage |
 | `src/pages/about.astro` | Maker's story |
 | `src/pages/privacy.astro` | Analytics and privacy notice |
-| `src/components/SiteHeader.astro`, `SiteFooter.astro` | Shared navigation and footer |
-| `src/components/ProjectCard.astro` | Project card |
+| `src/components/SiteHeader.astro`, `SiteFooter.astro` | Shared navigation, attribution and footer links |
+| `src/components/SoftwareShowcase.astro` | Product tabs, links and keyboard navigation |
+| `src/components/OrbitDial.astro` | Interactive preview using six native zOrbit renders |
+| `src/components/ScreenshotViewer.astro` | Zoomable previews of the other three apps |
 | `src/data/analytics.ts` | Public analytics configuration |
 | `src/components/Analytics.astro`, `src/scripts/analytics.ts` | Consent controls and analytics loading |
-| `src/styles/global.css` | Layout, typography, colors, and responsive styles |
+| `src/styles/global.css` | Shared typography, colors, and page layout |
+| `src/styles/directory.css` | Product showcase, image viewer and weekday newsletter layout |
 | `public/images/` | SVG assets |
-| `src/assets/` | Images optimized during the build |
+| `src/assets/` | Local app artwork, screenshots and two sizes of the dusk landscape |
 | `astro.config.mjs` | Canonical website origin |
 | `deploy/` | Vultr/Docker hosting configuration and instructions |
 
-To add a project, add an entry to `projects` in `src/data/studio.ts`. Array order determines display order. Use an HTTPS destination and one clear description.
+The homepage follows the order in `src/data/studio.ts` and opens on zOrbit. Link to a specific product with `/#ztodo`, `/#zorbit`, `/#zdraft` or `/#ztab`. A tab change replaces the URL fragment. Arrow keys move between tabs, and Home and End jump to the first or last tab. Plain fragment links still work with JavaScript disabled.
 
-```ts
-{
-  id: 'project-slug',
-  name: 'Project name',
-  category: 'Web app',
-  description: 'What the project does and who it helps.',
-  href: 'https://example.com',
-  linkLabel: 'Explore the project',
-  image: '/images/project.svg',
-  background: '#eef1f6',
-  imageWidth: 130,
-},
-```
+Use the exact GitHub repository name as the tool ID. Verify the project uses the MIT License at `main/LICENSE` before adding it. Each product links to its own source and license. On a new zOrbit release, update the versioned disk image URL in `src/data/studio.ts` and confirm that it returns a Mac installer. zDraft uses its permanent installer URL. zTodo links to the app website and Ztab to the Chrome Web Store.
 
-Import PNG/JPEG images from `src/assets/` and pass them to `image`; Astro generates optimized WebP variants. Put SVG files in `public/images/`.
+Import native app icons from `src/assets/` so Astro generates WebP variants for multiple pixel densities. Keep SVG icons in `public/images/`. The native icons include transparent margins around their artwork.
+
+Keep `newsletters` in publication order. The full English weekday and topic supply the accessible day and publication name. Use the publication’s verified subscription URL. The separate calendar links to a broader directory. When changing the lineup, review the About page and metadata for outdated references.
+
+Check the default view at 1487 × 1058, 1280 × 720 and 390 × 844. Product changes should keep the newsletter heading in place. The dial previews all six selections without launching applications. Hovering previews an icon. Clicking or using the arrow keys selects it. On small screens and touch devices, the first selection replaces the hint with the Mac shortcut. The hint stays dismissed in the current tab using session storage when available.
+
+Screenshot links open a full view on desktop and a close-up on phones. When replacing a screenshot, tune `preview.detail` in `src/data/studio.ts` to show the main content at 320 and 390 px. The left edge and vertical center are fractions of the original image. The scale sets the image width relative to a phone viewport up to 390 px wide. Check Fit to screen, zooming at a point, panning and returning focus with Escape.
 
 When adding a page, update `src/pages/sitemap.xml.ts`. When changing the production domain, update `astro.config.mjs`, `public/robots.txt`, `src/data/analytics.ts`, the gateway configuration, and the Analytics web stream.
 
@@ -87,10 +84,9 @@ Keep credentials, private account identifiers, infrastructure addresses, local p
 
 ## Assets
 
-- The z08 studio wordmark appears in black on the site and in white on blue (`#1747BF`) in the browser and touch icons.
-- Ztab and zDraft: official product icons.
-- This Week in Obsidian: current artwork from the [official newsletter](https://thisweekinobsidian.substack.com/).
-- Inter: self-hosted through `@fontsource-variable/inter`, under the [SIL Open Font License](https://github.com/rsms/inter/blob/master/LICENSE.txt).
+- The original black z08 wordmark is reversed over a dusk landscape. The favicon and touch icon retain the studio blue (`#1747BF`).
+- The product selector uses the official zTodo, zOrbit, zDraft and Ztab artwork. See [asset sources](ASSETS.md) for the preview images.
+- Inter is self-hosted through `@fontsource-variable/inter` under the [SIL Open Font License](https://github.com/rsms/inter/blob/master/LICENSE.txt).
 
 Product names and brand artwork identify their respective projects. Do not assume that publishing this repository grants trademark rights.
 

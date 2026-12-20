@@ -6,6 +6,7 @@ dist/
 .env.*
 !.env.example
 output/
+/design-qa.md
 .playwright-cli/
 .deploy.env
 .deploy.env.*

@@ -1,0 +1,100 @@
+---
+import finder from '../assets/dial/finder.webp';
+import calendar from '../assets/dial/calendar.webp';
+import safari from '../assets/dial/safari.webp';
+import ztodo from '../assets/dial/ztodo.webp';
+import notes from '../assets/dial/notes.webp';
+import music from '../assets/dial/music.webp';
+
+// Clockwise from twelve o'clock, using the same six slots as zOrbit's native demo.
+const frames = [
+  ['Finder', finder.src], ['Calendar', calendar.src], ['Safari', safari.src],
+  ['zTodo', ztodo.src], ['Notes', notes.src], ['Music', music.src],
+];
+---
+<button type="button" class="orbit-dial" data-frames={JSON.stringify(frames)}
+  aria-label="Try the zOrbit dial" aria-describedby="dial-help" disabled>
+  <img src={safari.src} width={safari.width} height={safari.height} alt="zOrbit with Safari selected"
+    fetchpriority="high" draggable="false" />
+</button>
+<span class="sr-only" id="dial-help">Choose an icon, press the arrow keys or tap the center to cycle through six apps. This preview won't open any apps.</span>
+<span class="sr-only" id="dial-status" aria-live="polite">Safari selected</span>
+
+<script>
+  const dial = document.querySelector<HTMLButtonElement>('.orbit-dial')!;
+  const face = dial.querySelector('img')!;
+  const status = document.getElementById('dial-status')!;
+  const frames: [string, string][] = JSON.parse(dial.dataset.frames!);
+  const count = frames.length;
+  const initial = frames.findIndex(([name]) => name === 'Safari');
+  let selected = initial;
+  let shown = selected;
+  dial.disabled = false;
+
+  // Only an explicit selection dismisses the hint. Hovering is a preview.
+  const hintKey = 'z08.dialTried';
+  dial.setAttribute('data-hint', '');
+  try {
+    if (sessionStorage.getItem(hintKey)) dial.removeAttribute('data-hint');
+  } catch { /* The hint still works on this page if storage is disabled. */ }
+
+  // Load just the initial frame until someone reaches the dial.
+  function warmUp() {
+    for (const [, src] of frames) {
+      const frame = new Image();
+      frame.src = src;
+    }
+    dial.removeEventListener('pointerenter', warmUp);
+    dial.removeEventListener('focus', warmUp);
+  }
+  dial.addEventListener('pointerenter', warmUp);
+  dial.addEventListener('focus', warmUp);
+
+  function show(index: number) {
+    if (index === shown) return;
+    const [name, src] = frames[index];
+    face.src = src;
+    face.alt = `zOrbit with ${name} selected`;
+    shown = index;
+  }
+  function choose(index: number, dismissHint = true) {
+    selected = (index + count) % count;
+    show(selected);
+    status.textContent = `${frames[selected][0]} selected`;
+    if (dismissHint && dial.hasAttribute('data-hint')) {
+      dial.removeAttribute('data-hint');
+      try { sessionStorage.setItem(hintKey, '1'); } catch { /* Storage is optional. */ }
+    }
+  }
+
+  function slotAt(event: MouseEvent) {
+    const { left, top, width } = dial.getBoundingClientRect();
+    const x = (event.clientX - left) / width - .5;
+    const y = (event.clientY - top) / width - .5;
+    const radius = Math.hypot(x, y);
+    if (radius < .24 || radius > .5) return null;
+    const slot = Math.round(Math.atan2(x, -y) * count / (2 * Math.PI));
+    return (slot + count) % count;
+  }
+
+  dial.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') show(slotAt(event) ?? selected);
+  });
+  dial.addEventListener('pointerleave', () => show(selected));
+  dial.addEventListener('click', event => {
+    const slot = event.detail ? slotAt(event) : null;
+    choose(slot ?? selected + 1);
+  });
+  dial.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    switch (event.key) {
+      case 'ArrowRight': case 'ArrowDown': choose(selected + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': choose(selected - 1); break;
+      case 'Home': choose(0); break;
+      case 'End': choose(count - 1); break;
+      case 'Escape': choose(initial, false); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+</script>

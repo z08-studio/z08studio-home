@@ -1,0 +1,95 @@
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <form method="dialog">
+    <strong id="viewer-title"></strong>
+    <button type="button" aria-controls="viewer-image">Zoom in</button>
+    <button type="submit">Close</button>
+  </form>
+  <div id="viewer-image" role="region" aria-label="Product screenshot"></div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const title = viewer.querySelector<HTMLElement>('#viewer-title')!;
+  const frame = viewer.querySelector<HTMLElement>('#viewer-image')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('button[type="button"]')!;
+  const closeButton = viewer.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const compact = matchMedia('(max-width: 720px), (pointer: coarse) and (max-height: 520px)');
+
+  function setZoom(enlarged: boolean, point?: { x: number; y: number }) {
+    frame.toggleAttribute('data-enlarged', enlarged);
+    frame.tabIndex = enlarged ? 0 : -1;
+    zoom.textContent = enlarged ? 'Fit to screen' : 'Zoom in';
+    if (!enlarged) {
+      frame.scrollTo(0, 0);
+      updateControls();
+      return;
+    }
+
+    // Start at the app's content column. A tap on the fitted image picks its own center.
+    const image = frame.querySelector('img')!;
+    frame.scrollLeft = point
+      ? point.x * image.width - frame.clientWidth / 2
+      : Number(image.dataset.left) * image.width;
+    frame.scrollTop = (point?.y ?? Number(image.dataset.centerY)) * image.height - frame.clientHeight / 2;
+  }
+
+  function updateControls() {
+    if (!viewer.open) return;
+    const image = frame.querySelector('img')!;
+    const fullSize = image.naturalWidth > 0 && image.width >= image.naturalWidth;
+    if (fullSize && !frame.hasAttribute('data-enlarged')) {
+      if (document.activeElement === zoom) closeButton.focus({ preventScroll: true });
+      zoom.hidden = true;
+    } else {
+      zoom.hidden = false;
+    }
+  }
+  window.addEventListener('resize', updateControls);
+
+  // Leave the original image URL available for open-in-new-tab and no-script use.
+  document.querySelectorAll<HTMLAnchorElement>('.screenshot').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      title.textContent = link.dataset.product!;
+      const image = link.querySelector('img')!.cloneNode() as HTMLImageElement;
+      image.loading = 'eager';
+      image.draggable = false;
+      zoom.hidden = false;
+      frame.replaceChildren(image);
+      viewer.showModal();
+      const openPreview = () => {
+        if (!viewer.open || !frame.contains(image)) return;
+        setZoom(compact.matches);
+      };
+      if (image.complete) openPreview();
+      else image.addEventListener('load', openPreview, { once: true });
+    });
+  });
+
+  zoom.addEventListener('click', () => setZoom(!frame.hasAttribute('data-enlarged')));
+  frame.addEventListener('click', event => {
+    if (zoom.hidden || frame.hasAttribute('data-enlarged')) return;
+    const { left, top, width, height } = frame.getBoundingClientRect();
+    setZoom(true, { x: (event.clientX - left) / width, y: (event.clientY - top) / height });
+  });
+
+  // Touch uses native scrolling. A mouse can also drag the enlarged screenshot.
+  frame.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !frame.hasAttribute('data-enlarged')) return;
+    frame.setPointerCapture(event.pointerId);
+    const x = frame.scrollLeft + event.clientX;
+    const y = frame.scrollTop + event.clientY;
+    frame.onpointermove = move => {
+      frame.scrollLeft = x - move.clientX;
+      frame.scrollTop = y - move.clientY;
+    };
+  });
+  frame.addEventListener('lostpointercapture', () => { frame.onpointermove = null; });
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => {
+    frame.removeAttribute('data-enlarged');
+    frame.replaceChildren();
+  });
+</script>

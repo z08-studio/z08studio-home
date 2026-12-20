@@ -1,67 +1,101 @@
 import type { ImageMetadata } from 'astro';
-import newsletterAvatar from '../assets/this-week-in-obsidian.png';
+import zTodo from '../assets/ztodo.png';
+import zOrbit from '../assets/zorbit.png';
+import planner from '../assets/previews/ztodo.webp';
+import workspace from '../assets/previews/zdraft.webp';
+import tabs from '../assets/previews/ztab.webp';
+
+const author = {
+  name: 'Bear Wang',
+  github: 'https://github.com/boundless-forest',
+} as const;
 
 export const studio = {
   name: 'z08 studio',
-  title: 'z08 studio — One thing. Done well.',
+  title: 'z08 studio — Open-source software and weekly newsletters',
   description:
-    'Small, focused tools by Bear Wang. One tool, one job, done well. Discover Ztab, zDraft, and This Week in Obsidian.',
+    `Open-source tools for Mac and Chrome by ${author.name}. Explore zTodo, zOrbit, zDraft and Ztab, and read five weekly newsletters about AI, Obsidian, Skills, Crypto and Hacker News.`,
   github: 'https://github.com/z08-studio',
-  x: 'https://x.com/z08studio',
-  author: {
-    name: 'Bear Wang',
-    github: 'https://github.com/boundless-forest',
-  },
-};
+  calendar: 'https://thisweeknewsletter.com/',
+  author,
+} as const;
 
-export interface Project {
+export interface Tool {
+  /** The repository name in the studio's GitHub organization. */
   id: string;
   name: string;
-  category: string;
-  description: string;
+  tagline: string;
+  details: [string, string];
+  action: string;
   href: `https://${string}`;
-  linkLabel: string;
-  image: string | ImageMetadata;
-  background: string;
-  imageWidth: number;
+  icon: string | ImageMetadata;
+  preview: 'dial' | {
+    image: ImageMetadata;
+    alt: string;
+    /** The leading edge and vertical center in image fractions. Scale is relative to phone width. */
+    detail: { left: number; centerY: number; scale: number };
+  };
 }
 
-// Order here is the order on the homepage. Add one object to add a project.
-export const projects: Project[] = [
+export const tools: Tool[] = [
   {
-    id: 'ztab',
-    name: 'Ztab',
-    category: 'Chrome extension',
-    description:
-      'Manage tabs across all your Chrome windows right from a sidebar. You can easily open, close, search, and group them in one place.',
-    href: 'https://chromewebstore.google.com/detail/fakbifeeblnopdhicpmhhmcdhmefphjp',
-    linkLabel: 'Meet Ztab',
-    image: '/images/ztab.svg',
-    background: '#f0edf6',
-    imageWidth: 148,
+    id: 'ztodo',
+    name: 'zTodo',
+    tagline: 'A daily planner for Mac.',
+    details: ['Plan tasks around your meetings.', 'Set a timer for one task or several.'],
+    action: 'Explore zTodo',
+    href: 'https://ztodo.app/',
+    icon: zTodo,
+    preview: {
+      image: planner,
+      alt: 'Today in zTodo, with two meetings, a task list and a running focus timer.',
+      detail: { left: .18, centerY: .54, scale: 2.92 },
+    },
+  },
+  {
+    id: 'zorbit',
+    name: 'zOrbit',
+    tagline: 'A rotary app switcher for Mac.',
+    details: ['Tap Option–Tab to switch back.', 'Hold to see the dial.'],
+    action: 'Download for Mac',
+    href: `${studio.github}/zorbit/releases/download/v1.1.0/zOrbit-1.1.0.dmg`,
+    icon: zOrbit,
+    preview: 'dial',
   },
   {
     id: 'zdraft',
     name: 'zDraft',
-    category: 'Mac app',
-    description:
-      "Stop squeezing your thoughts into tiny text boxes. Here's a dedicated Mac workspace for your messages, emails, and prompts.",
-    href: 'https://zdraft.app',
-    linkLabel: 'Meet zDraft',
-    image: '/images/zdraft.svg',
-    background: '#eaf0f8',
-    imageWidth: 130,
+    tagline: 'A writing space for Mac.',
+    details: ['Draft replies outside the chat box.', 'Revisit earlier versions as you write.'],
+    action: 'Download for Mac',
+    href: 'https://zdraft.app/downloads/zdraft.dmg',
+    icon: '/images/zdraft.svg',
+    preview: {
+      image: workspace,
+      alt: 'A draft in zDraft with its Chinese translation beneath the original message.',
+      detail: { left: .22, centerY: .59, scale: 2.34 },
+    },
   },
   {
-    id: 'this-week-in-obsidian',
-    name: 'This Week in Obsidian',
-    category: 'Weekly newsletter',
-    description:
-      'Keep up with Obsidian in one weekly read. Useful plugins, practical workflows, and discoveries from the community.',
-    href: 'https://thisweekinobsidian.substack.com',
-    linkLabel: 'Read the newsletter',
-    image: newsletterAvatar,
-    background: '#f0f1f3',
-    imageWidth: 130,
+    id: 'ztab',
+    name: 'Ztab',
+    tagline: 'A tab manager for Chrome.',
+    details: ['See all your tabs in one panel.', 'Pin a tab across windows.'],
+    action: 'Add to Chrome',
+    href: 'https://chromewebstore.google.com/detail/fakbifeeblnopdhicpmhhmcdhmefphjp',
+    icon: '/images/ztab.svg',
+    preview: {
+      image: tabs,
+      alt: 'The Ztab side panel while a tab is being moved to another Chrome window.',
+      detail: { left: 0, centerY: .52, scale: 1.56 },
+    },
   },
 ];
+
+export const newsletters = [
+  { day: 'Monday', topic: 'AI', href: 'https://thatweekinai.substack.com/' },
+  { day: 'Tuesday', topic: 'Obsidian', href: 'https://thisweekinobsidian.substack.com/' },
+  { day: 'Wednesday', topic: 'Skills', href: 'https://thisweekinskills.substack.com/' },
+  { day: 'Thursday', topic: 'Crypto', href: 'https://thatweekincrypto.substack.com/' },
+  { day: 'Friday', topic: 'HN', href: 'https://thisweekinhn.substack.com/' },
+] as const;
