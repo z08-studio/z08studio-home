@@ -46,7 +46,7 @@ Use English for documentation, code comments, UI copy, and contribution discussi
 
 The homepage follows the order in `src/data/studio.ts` and opens on zOrbit. Link to a specific product with `/#ztodo`, `/#zorbit`, `/#zdraft` or `/#ztab`. A tab change replaces the URL fragment. Arrow keys move between tabs, and Home and End jump to the first or last tab. Plain fragment links still work with JavaScript disabled.
 
-Use the exact GitHub repository name as the tool ID. Verify the project uses the MIT License at `main/LICENSE` before adding it. Each product links to its own source and license. On a new zOrbit release, update the versioned disk image URL in `src/data/studio.ts` and confirm that it returns a Mac installer. zDraft uses its permanent installer URL. zTodo links to the app website and Ztab to the Chrome Web Store.
+Use the exact GitHub repository name as the tool ID. Verify the project uses the MIT License at `main/LICENSE` before adding it. Each product links to its own source and license. On a new zOrbit release, update the versioned download URL in `src/data/studio.ts` and confirm that it returns a Mac installer. zDraft uses its permanent installer URL. zTodo links to the app website and Ztab to the Chrome Web Store.
 
 Import native app icons from `src/assets/` so Astro generates WebP variants for multiple pixel densities. Keep SVG icons in `public/images/`. The native icons include transparent margins around their artwork.
 

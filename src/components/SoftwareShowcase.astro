@@ -28,7 +28,7 @@ const featured = tools.findIndex(tool => tool.id === 'zorbit');
   </div>
   <div class="panels">
     {tools.map(({ id, name, tagline, details, action, href, preview }, index) => {
-      const download = href.endsWith('.dmg');
+      const download = href.endsWith('.zip') ? 'ZIP archive' : href.endsWith('.dmg') ? 'disk image' : null;
       return (
         <div class="product-panel" id={id} data-default={index === featured ? '' : undefined}>
           <div class="product-heading">
@@ -53,7 +53,7 @@ const featured = tools.findIndex(tool => tool.id === 'zorbit');
             <div class="actions">
               <a class="tool-link" href={href} target={download ? undefined : '_blank'} rel="noopener noreferrer">
                 {action}<Arrow direction={download ? 'down' : 'up-right'} />
-                <span class="sr-only">{download ? ` (${name} disk image)` : ' (opens in a new tab)'}</span>
+                <span class="sr-only">{download ? ` (${name} ${download})` : ' (opens in a new tab)'}</span>
               </a>
               <a class="source-link" href={`${studio.github}/${id}`} target="_blank" rel="noopener noreferrer">
                 View source<Arrow /><span class="sr-only"> for {name} on GitHub (opens in a new tab)</span>
