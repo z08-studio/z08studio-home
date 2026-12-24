@@ -58,7 +58,7 @@ export const tools: Tool[] = [
     tagline: 'A rotary app switcher for Mac.',
     details: ['Tap Option–Tab to switch back.', 'Hold to see the dial.'],
     action: 'Download for Mac',
-    href: `${studio.github}/zorbit/releases/download/v1.3.0/zOrbit-1.3.0-macOS.zip`,
+    href: `${studio.github}/zorbit/releases/download/v1.4.0/zOrbit-1.4.0-macOS.zip`,
     icon: zOrbit,
     preview: 'dial',
   },

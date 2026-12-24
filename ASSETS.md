@@ -10,12 +10,12 @@ The MIT license in [LICENSE](LICENSE) covers the website source code and documen
 | `public/images/zdraft.svg` | zDraft |
 | `public/images/ztab.svg` | Ztab |
 | `src/assets/mountains.webp`, `src/assets/mountains-phone.webp` | Desktop and portrait landscapes generated for this site with OpenAI Image Gen |
-| `src/assets/dial/*.webp` | [zOrbit native renderer](https://github.com/z08-studio/zorbit/tree/main/Sources/OrbitStudio), six selections in the [six-app layout](https://github.com/z08-studio/zorbit/blob/main/Design/Proofs/Six.png) |
+| `src/assets/dial/*.webp` | Six selections of [Ink Mountains](https://github.com/z08-studio/zorbit/blob/v1.4.0/Design/Proofs/InkMountains.png) and the [ripple texture](https://github.com/z08-studio/zorbit/blob/v1.4.0/Sources/OrbitKit/Ripples.swift) from zOrbit 1.4.0 |
 | `src/assets/previews/ztodo.webp` | [zTodo Today view](https://github.com/z08-studio/ztodo/blob/main/Website/assets/today.webp) |
 | `src/assets/previews/zdraft.webp` | [zDraft workspace](https://github.com/z08-studio/zdraft/blob/main/Design/workspace.png) |
 | `src/assets/previews/ztab.webp` | [Ztab side panel](https://github.com/z08-studio/ztab/blob/main/store-listing/assets/source/screenshots/side-panel-raw.png) |
 
-The dial images use zOrbit’s six sample applications, the dusk edition for 2026-12-18 at 18:40, a solid rim and each of the six selected indices. The original 1200 × 1200 renders are encoded as 1024 × 1024 WebP files. The screenshots depict sample content. Application and platform icons belong to their respective owners.
+The dial uses zOrbit’s six sample applications and a solid rim. Each selection is rendered at 1200 × 1200 and encoded as a 1024 × 1024 WebP. Both ripples share the native dark appearance texture in `crest.webp`. The screenshots depict sample content. Application and platform icons belong to their respective owners.
 
 These assets identify the studio and its projects. Their respective owners retain copyright and trademark rights. The source-code license grants no permission to reuse this artwork or to imply an association with these brands. Replace these assets and names when adapting the website for your own use.
 

@@ -14,6 +14,8 @@ const frames = [
 ---
 <button type="button" class="orbit-dial" data-frames={JSON.stringify(frames)}
   aria-label="Try the zOrbit dial" aria-describedby="dial-help" disabled>
+  <span class="orbit-wave" aria-hidden="true"></span>
+  <span class="orbit-wave" aria-hidden="true"></span>
   <img src={safari.src} width={safari.width} height={safari.height} alt="zOrbit with Safari selected"
     fetchpriority="high" draggable="false" />
 </button>
@@ -50,12 +52,43 @@ const frames = [
   dial.addEventListener('pointerenter', warmUp);
   dial.addEventListener('focus', warmUp);
 
+  // Match zOrbit's two native ripple curves on a 380 pt dial. The texture
+  // has a 207 pt crest inside a 424 pt square, including transparent padding.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const crests = dial.querySelectorAll('.orbit-wave');
+  function smooth(value: number) {
+    const t = Math.min(1, Math.max(0, value));
+    return t * t * (3 - 2 * t);
+  }
+  function ripple(crest: Element, delay: number, duration: number, travel: number, strength: number) {
+    const frames = Array.from({ length: 101 }, (_, i) => {
+      const t = i / 100;
+      const radius = 192 + travel * t * (2 - t);
+      const opacity = smooth(t / .237) * (1 - smooth((t - .31) / .69)) * strength / 1.5;
+      return { transform: `scale(${radius / 207 * 424 / 380})`, opacity };
+    });
+    return new Animation(new KeyframeEffect(crest, frames, { delay, duration }));
+  }
+  const ripples = [
+    ripple(crests[0], 360, 1600, 33.5, .61),
+    ripple(crests[1], 584, 1436, 21.7, 1),
+  ];
+  function playRipples() {
+    for (const wave of ripples) {
+      wave.cancel();
+      if (!reducedMotion.matches) wave.play();
+    }
+  }
+  reducedMotion.addEventListener('change', () => ripples.forEach(wave => wave.cancel()));
+  playRipples();
+
   function show(index: number) {
     if (index === shown) return;
     const [name, src] = frames[index];
     face.src = src;
     face.alt = `zOrbit with ${name} selected`;
     shown = index;
+    playRipples();
   }
   function choose(index: number, dismissHint = true) {
     selected = (index + count) % count;
