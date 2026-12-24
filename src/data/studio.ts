@@ -93,9 +93,9 @@ export const tools: Tool[] = [
 ];
 
 export const newsletters = [
-  { day: 'Monday', topic: 'AI', href: 'https://thatweekinai.substack.com/' },
-  { day: 'Tuesday', topic: 'Obsidian', href: 'https://thisweekinobsidian.substack.com/' },
-  { day: 'Wednesday', topic: 'Skills', href: 'https://thisweekinskills.substack.com/' },
-  { day: 'Thursday', topic: 'Crypto', href: 'https://thatweekincrypto.substack.com/' },
-  { day: 'Friday', topic: 'HN', href: 'https://thisweekinhn.substack.com/' },
+  { day: 'Monday', topic: 'AI', summary: 'New models and how to use them', href: 'https://thatweekinai.substack.com/' },
+  { day: 'Tuesday', topic: 'Obsidian', summary: 'Plugins, themes and workflows', href: 'https://thisweekinobsidian.substack.com/' },
+  { day: 'Wednesday', topic: 'Skills', summary: 'Agent skills for everyday tasks', href: 'https://thisweekinskills.substack.com/' },
+  { day: 'Thursday', topic: 'Crypto', summary: 'Protocols, governance and research', href: 'https://thatweekincrypto.substack.com/' },
+  { day: 'Friday', topic: 'HN', summary: 'Hacker News stories and debates', href: 'https://thisweekinhn.substack.com/' },
 ] as const;

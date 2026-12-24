@@ -6,16 +6,17 @@ const { home = false } = Astro.props;
 ---
 <footer class="site-footer">
   {home ? (
-    <a href="/about/" id="about">By {studio.author.name}<span class="sr-only"> (about the maker)</span></a>
+    <a href="/about/" id="about">
+      <img src="/images/z08-black.svg" alt="" width="768" height="360" />
+      By {studio.author.name}<span class="sr-only"> (about the maker)</span>
+    </a>
   ) : (
     <a href="/">© {new Date().getFullYear()} {studio.name}</a>
   )}
   <div class="footer-links">
-    {!home && (
-      <a href={`${studio.github}/z08studio-home`} target="_blank" rel="noopener noreferrer">
-        Site source<Arrow /><span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    )}
+    <a class="site-source" href={`${studio.github}/z08studio-home`} target="_blank" rel="noopener noreferrer">
+      Site source<Arrow /><span class="sr-only"> (opens in a new tab)</span>
+    </a>
     <a href="/privacy/">Privacy</a>
     <button type="button" data-analytics-settings hidden>Cookie settings</button>
     {!home && <a href="#top">Back to top<Arrow direction="up" /></a>}

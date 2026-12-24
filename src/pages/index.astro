@@ -32,11 +32,12 @@ import '../styles/directory.css';
         </a>
       </div>
       <ul class="publication-list" role="list">
-        {newsletters.map(({ day, topic, href }) => (
+        {newsletters.map(({ day, topic, summary, href }) => (
           <li>
             <a class="publication" href={href} target="_blank" rel="noopener noreferrer">
               <span class="weekday">{day}</span>
               <span class="issue">This Week in <strong>{topic}<Arrow /></strong></span>
+              <span class="issue-summary">{summary}</span>
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>

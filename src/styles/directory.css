@@ -6,6 +6,17 @@
 }
 
 @layer layout {
+  /* Give surplus height to the landscape, keeping the directory and footer in flow. */
+  body:has(.panorama) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  main, .panorama, #projects, #main, #software, .panels {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+  }
   .panorama { position: relative; isolation: isolate; background: #071020; }
   .landscape {
     position: absolute;
@@ -74,11 +85,11 @@
   .license:hover { text-decoration: underline; color: white; }
 
   .product-panel {
-    --panel-height: clamp(396px, min(38vw, 56svh), 580px);
+    flex: 1 0 auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, 1fr);
-    min-height: var(--panel-height);
+    min-height: clamp(384px, min(38vw, 56svh), 490px);
     scroll-margin-top: 200px;
   }
   /* Fragment links keep all four products available without JavaScript. */
@@ -146,8 +157,6 @@
   .orbit-dial {
     position: relative;
     overflow: visible;
-    /* Leave room for the outer ripple on both sides of the dial. */
-    width: min(32.2vw, var(--panel-height) * .8);
     max-width: 100%;
     border-radius: 50%;
     user-select: none;
@@ -191,8 +200,14 @@
     transition: background-color .18s ease, transform .2s var(--ease);
   }
   .screenshot:focus-visible::after { background-color: var(--blue); }
-  #ztodo .screenshot { max-width: min(100%, max(600px, 87svh)); }
-  #ztab .screenshot { width: min(100%, 36.4vw, max(416px, 54svh), 545px); border-radius: 9px; }
+  #ztab .screenshot { border-radius: 9px; }
+  @media (min-width: 721px) {
+    /* Size previews inside the shared stage so their aspect ratios never move the footer. */
+    .product-visual { container-type: size; }
+    .orbit-dial { width: min(87cqw, 80cqh); }
+    .screenshot img { width: auto; max-width: 100cqw; max-height: 84cqh; }
+    #ztab .screenshot img { max-width: 81cqw; }
+  }
   .viewer {
     width: fit-content;
     max-width: 94vw;
@@ -233,7 +248,6 @@
     justify-content: space-between;
     gap: 8px 16px;
     flex-wrap: wrap;
-    margin-inline-start: .45%;
   }
   .publications h2 {
     font-size: clamp(2.25rem, 3.65vw, 3.5rem);
@@ -245,17 +259,17 @@
   .calendar-link > span:first-child::first-letter { text-transform: uppercase; }
   .publication-list {
     display: grid;
-    grid-template-columns: .94fr repeat(3, 1fr) .9fr;
+    grid-template-columns: .92fr 1.13fr 1fr 1fr .89fr;
     list-style: none;
     margin-top: clamp(20px, 1.8vw, 28px);
   }
   .publication-list li + li { border-inline-start: 1px solid var(--line); }
   .publication {
     display: block;
-    padding: 5px 6px 4px min(2.6vw, 40px);
+    padding: 5px 6px 4px var(--issue-inset, min(2.6vw, 40px));
     line-height: 1.2;
   }
-  .publication-list li:first-child .publication { padding-inline-start: min(.92vw, 14px); }
+  .publication-list li:first-child .publication { padding-inline-start: 0; }
   .weekday {
     color: var(--link);
     font-size: clamp(.8125rem, 1.23vw, 1.17rem);
@@ -280,6 +294,15 @@
     line-height: 1.13;
   }
   .issue .arrow { width: .76em; height: .76em; }
+  .issue-summary {
+    display: none;
+    color: var(--muted);
+    letter-spacing: -.01em;
+    line-height: 1.42;
+    text-wrap: balance;
+  }
+  .site-footer #about { gap: .75em; }
+  .site-footer #about img { width: 2.25em; filter: invert(1); }
 }
 
 @layer components {
@@ -288,7 +311,7 @@
     .tool-link:hover { background: #185ff5; }
     .tool-link:not([target]):hover .arrow { translate: 0 2px; }
     :is(.source-link, .calendar-link, .publication):hover { color: #b7ccff; }
-    :is(.tool-link[target], .source-link, .calendar-link, .publication, .site-header nav a, .text-link):hover .arrow { translate: 2px -2px; }
+    :is(.tool-link[target], .source-link, .site-source, .calendar-link, .publication, .site-header nav a, .text-link):hover .arrow { translate: 2px -2px; }
     .screenshot:hover { transform: translateY(-3px); }
     .screenshot:hover::after { background-color: var(--blue); transform: scale(1.06); }
     .orbit-dial:enabled:hover { box-shadow: 0 0 0 1px #deebff8c, 0 0 32px #8fbeff42; }
@@ -319,34 +342,95 @@
     .publications h2 { font-size: clamp(2.375rem, min(3.65vw, 5.65svh), 3.5rem); }
     .publication-list { margin-top: clamp(14px, 2.5svh, 22px); }
   }
+  @media (min-width: 721px) and (max-width: 1200px) and (max-height: 880px) {
+    .site-footer { margin-top: 2.3svh; padding-block: 4px 10px; }
+  }
   @media (min-width: 1800px) {
     .landscape { opacity: .78; object-position: center 70%; }
+  }
+  /* Grow the artwork and type together, limited by both axes on wide monitors. */
+  @media (min-width: 1500px) and (min-height: 1088px) {
+    .site-shell {
+      container-type: inline-size;
+      width: clamp(1392px, min(84vw, 128svh), 2400px);
+      --ui: clamp(1.25rem, 1.4cqw, 1.875rem);
+    }
+    .site-header { min-height: max(80px, 5cqw); }
+    .wordmark { font-size: max(2.05rem, 2.17cqw); }
+    .tool-tabs { width: 49cqw; --gap: 3.7cqw; }
+    .tool-tab { min-height: max(68px, 4.4cqw); }
+    .icon { width: min(2.55cqw, 52px); }
+    .license { font-size: max(1.0625rem, 1.13cqw); }
+    .product-heading, .product-info { padding-inline-start: 3.6cqw; }
+    .product-heading h2 { font-size: max(8.375rem, 9.25cqw); }
+    .product-heading p { font-size: max(2.72rem, 2.9cqw); }
+    .product-info { font-size: max(1.56rem, 1.58cqw); padding-top: 1.5cqw; }
+    .actions { font-size: max(1.4rem, 1.4cqw); margin-top: 2.25cqw; }
+    .publications { padding-top: 3svh; --issue-inset: 2.6cqw; }
+    .publications h2 { font-size: max(3.5rem, 3.6cqw); }
+    .calendar-link, .issue { font-size: max(1.375rem, 1.34cqw); }
+    .publication-list { margin-top: 2cqw; }
+    .weekday { font-size: max(1.17rem, 1.1cqw); }
+    .issue strong { font-size: 3cqw; }
+    .site-footer {
+      margin-top: 2.8cqw;
+      padding-block: 1cqw 1.6cqw;
+      font-size: max(1.15rem, 1.12cqw);
+    }
+  }
+  @media (min-width: 1200px) and (min-height: 1180px) {
+    .issue-summary {
+      display: block;
+      max-width: 22ch;
+      margin-top: .7em;
+      font-size: clamp(1rem, min(1.19vw, 1.45svh), 1.6875rem);
+    }
   }
   @media (max-width: 1050px) {
     .tool-tabs { --gap: 2vw; width: clamp(424px, 52vw, 520px); }
     .product-heading, .product-info { padding-inline-start: 1.75vw; }
     .product-info { letter-spacing: 0; }
     .product-visual { padding-inline-end: 5vw; }
-    .publication { padding-inline-start: 2.15vw; }
-    .publication-list { grid-template-columns: .93fr 1.12fr 1fr 1fr .9fr; }
+    .publications { --issue-inset: 2.15vw; }
   }
 
   @media (min-width: 721px) and (max-width: 860px) {
     .landscape { object-position: 46% 62%; opacity: .81; }
     .actions { gap: 16px; font-size: .9375rem; }
     .product-heading p { font-size: 2.85vw; }
-    .orbit-dial { width: max(265px, 36vw); }
     .tool-link { padding-inline: 1em; }
     .product-info { font-size: 1rem; }
     .tool-tabs { --gap: 1vw; width: 428px; }
-    .publication { padding-inline-start: 1.55vw; }
+    .publications { --issue-inset: 1.55vw; }
     .issue strong { font-size: 3.25vw; }
     .issue { font-size: .9375rem; }
     .weekday { font-size: .75rem; }
     .license { font-size: .8125rem; }
   }
 
+  @media (max-width: 720px), (orientation: portrait) and (min-height: 1000px) {
+    .publication-list { grid-template-columns: 1fr; }
+    .publication-list li + li { border-inline-start: 0; }
+    .publication-list li { border-top: 1px solid #d2dfff38; }
+    .publication { display: grid; align-items: center; }
+  }
+  /* Portrait tablets have room for a reading list instead of five narrow columns. */
+  @media (min-width: 721px) and (orientation: portrait) and (min-height: 1000px) {
+    .landscape { object-position: 42% center; opacity: .8; }
+    .publication {
+      position: relative;
+      grid-template-columns: 18% 36% 1fr;
+      min-height: clamp(56px, 8svh - 22px, 112px);
+      padding: 10px 32px 10px 0;
+    }
+    .issue { font-size: clamp(1rem, 1.95vw, 1.5rem); margin: 0; }
+    .issue strong { display: inline; font-size: inherit; }
+    .issue .arrow { position: absolute; right: 0; width: 1.1em; height: 1.1em; top: calc(50% - .55em); }
+    .issue-summary { display: block; margin: 0; max-width: none; font-size: clamp(.94rem, 1.65vw, 1.25rem); }
+  }
+
   @media (max-width: 720px) {
+    .site-footer #about img, .site-footer .site-source { display: none; }
     .landscape { object-position: 50% 61%; }
     .picker { display: block; text-align: center; border-bottom: 0; }
     .tool-tabs {
@@ -361,6 +445,7 @@
     .product-panel {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto auto;
+      align-content: space-evenly;
       min-height: 0;
       text-align: center;
       padding-bottom: 33px;
@@ -381,18 +466,18 @@
     .screenshot::after { inset: auto 7px 7px auto; width: 29px; height: 29px; background-size: 17px; }
     #ztab .screenshot { width: clamp(248px, 71.6vw, 332px); }
     .product-info { font-size: clamp(.975rem, 4.23vw, 1.125rem); line-height: 1.45; }
-    .actions { justify-content: center; margin-top: 20px; gap: 8px clamp(16px, 6vw, 32px); }
-    .tool-link { padding-inline: 1.04em; }
+    .actions {
+      justify-content: center;
+      margin-top: 20px;
+      gap: 8px clamp(10px, 16vw - 41px, 28px);
+      font-size: clamp(.875rem, 4.1vw, 1rem);
+    }
+    .tool-link { padding-inline: clamp(.75em, 8vw - 15px, 1.04em); }
     .publications { padding-top: 22px; }
-    .publications-heading { margin-inline-start: 0; }
     .publications h2 { font-size: clamp(1.85rem, 7.85vw, 2.3rem); }
     .calendar-link { font-size: .9375rem; gap: .15em; }
-    .publication-list { grid-template-columns: 1fr; margin-top: 12px; }
-    .publication-list li + li { border-inline-start: 0; }
-    .publication-list li { border-top: 1px solid #d2dfff38; }
-    .publication, .publication-list li:first-child .publication {
-      display: grid;
-      align-items: center;
+    .publication-list { margin-top: 12px; }
+    .publication {
       grid-template-columns: 28% auto;
       padding: 0;
       min-height: 64px;
@@ -412,8 +497,8 @@
     .calendar-prefix { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   }
   @media (max-width: 370px) {
-    .actions { font-size: .892rem; column-gap: 14px; }
-    .tool-link { padding-inline: .88em; min-height: 44px; }
+    .site-header nav { column-gap: clamp(6px, 10vw - 26px, 10px); }
+    .tool-link { min-height: 44px; }
     .product-heading p { font-size: 6vw; }
     .product-info { font-size: .935rem; }
     .weekday { font-size: .65rem; letter-spacing: .02em; }
