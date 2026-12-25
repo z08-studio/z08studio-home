@@ -10,6 +10,7 @@ The MIT license in [LICENSE](LICENSE) covers the website source code and documen
 | `public/images/zdraft.svg` | zDraft |
 | `public/images/ztab.svg` | Ztab |
 | `src/assets/mountains.webp`, `src/assets/mountains-phone.webp` | Desktop and portrait landscapes generated for this site with OpenAI Image Gen |
+| `src/assets/z08-studio.jpg` | Link preview using the studio wordmark, Inter, four app icons and the desktop landscape listed here |
 | `src/assets/dial/*.webp` | Six selections of [Ink Mountains](https://github.com/z08-studio/zorbit/blob/v1.4.0/Design/Proofs/InkMountains.png) and the [ripple texture](https://github.com/z08-studio/zorbit/blob/v1.4.0/Sources/OrbitKit/Ripples.swift) from zOrbit 1.4.0 |
 | `src/assets/previews/ztodo.webp` | [zTodo Today view](https://github.com/z08-studio/ztodo/blob/main/Website/assets/today.webp) |
 | `src/assets/previews/zdraft.webp` | [zDraft workspace](https://github.com/z08-studio/zdraft/blob/main/Design/workspace.png) |

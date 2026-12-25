@@ -2,18 +2,22 @@
 import '@fontsource-variable/inter/wght.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import shareImage from '../assets/z08-studio.jpg';
 import { studio } from '../data/studio';
 import Analytics from '../components/Analytics.astro';
 interface Props { title?: string; description?: string; noindex?: boolean; }
-const { title = studio.title, description = studio.description, noindex = false } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareTitle = title ?? studio.share.title;
+const shareDescription = description ?? studio.share.description;
+const shareImageUrl = new URL(shareImage.src, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? studio.description} />
     <meta name="author" content={studio.author.name} />
     <meta name="theme-color" content="#080b15" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
@@ -21,12 +25,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={studio.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <title>{title}</title>
+    {!noindex && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={studio.name} />
+        <meta property="og:title" content={shareTitle} />
+        <meta property="og:description" content={shareDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={shareImageUrl} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content={String(shareImage.width)} />
+        <meta property="og:image:height" content={String(shareImage.height)} />
+        <meta property="og:image:alt" content={studio.share.imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={shareTitle} />
+        <meta name="twitter:description" content={shareDescription} />
+        <meta name="twitter:image" content={shareImageUrl} />
+        <meta name="twitter:image:alt" content={studio.share.imageAlt} />
+      </>
+    )}
+    <title>{title ?? studio.title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

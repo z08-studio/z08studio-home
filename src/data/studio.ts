@@ -15,6 +15,11 @@ export const studio = {
   title: 'z08 studio — Open-source software and weekly newsletters',
   description:
     `Open-source tools for Mac and Chrome by ${author.name}. Explore zTodo, zOrbit, zDraft and Ztab, and read five weekly newsletters about AI, Obsidian, Skills, Crypto and Hacker News.`,
+  share: {
+    title: 'z08 studio — Open-source apps and newsletters',
+    description: `Get zTodo, zOrbit and zDraft for Mac or Ztab for Chrome. Read five weekly newsletters by ${author.name}.`,
+    imageAlt: 'The z08 studio wordmark above the zTodo, zOrbit, zDraft and Ztab icons against blue mountains at dusk.',
+  },
   github: 'https://github.com/z08-studio',
   calendar: 'https://thisweeknewsletter.com/',
   author,

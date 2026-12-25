@@ -50,6 +50,8 @@ Use the exact GitHub repository name as the tool ID. Verify the project uses the
 
 Import native app icons from `src/assets/` so Astro generates WebP variants for multiple pixel densities. Keep SVG icons in `public/images/`. The native icons include transparent margins around their artwork.
 
+Link previews use `src/assets/z08-studio.jpg` for Open Graph and X cards. When the app lineup changes, update the 1200 × 630 JPEG and `studio.share` in `src/data/studio.ts`. Keep the wordmark and icons inside the center square for thumbnail crops. Astro generates a new image URL when the file changes.
+
 Keep `newsletters` in publication order. The full English weekday and topic supply the accessible day and publication name. Use the publication’s verified subscription URL. The separate calendar links to a broader directory. When changing the lineup, review the About page and metadata for outdated references.
 
 Check the default view at 1487 × 1058, 1280 × 720 and 390 × 844. Product changes should keep the newsletter heading in place. The dial previews all six selections without launching applications. Hovering previews an icon. Clicking or using the arrow keys selects it. On small screens and touch devices, the first selection replaces the hint with the Mac shortcut. The hint stays dismissed in the current tab using session storage when available.
